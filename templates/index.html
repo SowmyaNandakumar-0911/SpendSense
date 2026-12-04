@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendSense - AI Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>SpendSense</h1>
+      <p class="tagline">AI-powered monthly expense tracker</p>
+    </div>
+    <label class="month-picker">Month
+      <input type="month" id="month-picker" aria-label="Select month">
+    </label>
+  </header>
+
+  <main>
+    <section class="card" id="setup-section">
+      <h2>Income &amp; budgets</h2>
+      <form id="setup-form" novalidate>
+        <div class="row">
+          <label>Monthly income
+            <input type="number" id="income-input" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 60000">
+          </label>
+          <label>Currency
+            <select id="currency-select"></select>
+          </label>
+        </div>
+        <h3>Category budgets (per month)</h3>
+        <div id="budget-grid" class="budget-grid"></div>
+        <p class="hint" id="budget-summary"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save budgets</button>
+          <span id="setup-message" class="message" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
