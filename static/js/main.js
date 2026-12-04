@@ -1,5 +1,6 @@
 // Entry point: wires the modules together.
 import { filterByMonth } from "./calc.js";
+import { initAI, resetInsights } from "./ai.js";
 import { renderCharts } from "./charts.js";
 import { renderDashboard } from "./dashboard.js";
 import { initExpenses, renderExpenseList, syncMonth } from "./expenses.js";
@@ -14,7 +15,24 @@ function currentMonth() {
 const state = { month: currentMonth() };
 let monthPicker;
 
+function insightPayload() {
+  const settings = getSettings();
+  return {
+    month: state.month,
+    currency: settings.currency,
+    income: settings.income,
+    budgets: settings.budgets,
+    expenses: filterByMonth(getExpenses(), state.month).map(({ date, description, category, amount }) => ({
+      date,
+      description,
+      category,
+      amount,
+    })),
+  };
+}
+
 function render() {
+  resetInsights();
   const settings = getSettings();
   const monthExpenses = filterByMonth(getExpenses(), state.month);
   const summary = renderDashboard({ monthExpenses, settings, month: state.month });
@@ -44,6 +62,7 @@ function init() {
 
   initSetup({ onChange: () => handleChange() });
   initExpenses({ onChange: handleChange, getMonth: () => state.month });
+  initAI({ getInsightPayload: insightPayload });
   render();
 }
 
