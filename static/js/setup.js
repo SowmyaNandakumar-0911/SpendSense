@@ -87,6 +87,13 @@ function showMessage(text, type) {
   els.message.className = `message ${type || ""}`;
 }
 
+/** Re-reads saved settings into the form (used after sample data sets a default budget). */
+export function refreshSetup() {
+  if (!els.form) return;
+  fillForm(getSettings());
+  updateSummary();
+}
+
 export function initSetup({ onChange }) {
   els.form = document.getElementById("setup-form");
   els.income = document.getElementById("income-input");

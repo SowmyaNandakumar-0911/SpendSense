@@ -4,6 +4,7 @@ import { initAI, resetInsights } from "./ai.js";
 import { renderCharts } from "./charts.js";
 import { renderDashboard } from "./dashboard.js";
 import { initExpenses, renderExpenseList, syncMonth } from "./expenses.js";
+import { initExtras, renderProjection } from "./extras.js";
 import { initSetup } from "./setup.js";
 import { getExpenses, getSettings } from "./storage.js";
 
@@ -36,6 +37,7 @@ function render() {
   const settings = getSettings();
   const monthExpenses = filterByMonth(getExpenses(), state.month);
   const summary = renderDashboard({ monthExpenses, settings, month: state.month });
+  renderProjection(summary, state.month, settings.currency);
   renderCharts(summary, settings.currency);
   renderExpenseList();
 }
@@ -63,6 +65,7 @@ function init() {
   initSetup({ onChange: () => handleChange() });
   initExpenses({ onChange: handleChange, getMonth: () => state.month });
   initAI({ getInsightPayload: insightPayload });
+  initExtras({ getMonth: () => state.month, onChange: handleChange });
   render();
 }
 

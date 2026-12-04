@@ -76,7 +76,14 @@
 
     <section class="card" id="dashboard-section">
       <h2>Dashboard <span id="dashboard-month" class="hint"></span></h2>
+      <div class="toolbar">
+        <button type="button" class="btn" id="sample-btn">Load sample data</button>
+        <button type="button" class="btn" id="csv-btn">Export CSV</button>
+        <span id="extras-message" class="message" role="status"></span>
+      </div>
       <div id="summary-cards" class="summary-cards"></div>
+      <h3>Month-end projection</h3>
+      <div id="projection"></div>
       <h3>Budget warnings</h3>
       <div id="alerts" class="alerts" aria-live="polite"></div>
       <h3>Category breakdown</h3>
