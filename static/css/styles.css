@@ -132,6 +132,8 @@ table.data .num { text-align: right; }
 /* Charts */
 .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
 .chart-box { position: relative; height: 320px; }
+.chart-box .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+[hidden] { display: none !important; }
 
 /* AI */
 .ai-output { margin-top: 1rem; }

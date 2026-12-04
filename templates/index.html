@@ -73,13 +73,15 @@
     <section class="card" id="dashboard-section">
       <h2>Dashboard <span id="dashboard-month" class="hint"></span></h2>
       <div id="summary-cards" class="summary-cards"></div>
+      <h3>Budget warnings</h3>
+      <div id="alerts" class="alerts" aria-live="polite"></div>
       <h3>Category breakdown</h3>
       <div class="table-wrap">
         <table class="data" id="category-table">
           <thead>
             <tr>
               <th>Category</th><th class="num">Spent</th><th class="num">Budget</th>
-              <th class="num">Left</th><th class="num">% of budget</th>
+              <th class="num">Left</th><th class="num">% of budget</th><th>Progress</th>
               <th class="num">% of spending</th><th>Status</th>
             </tr>
           </thead>
@@ -87,8 +89,29 @@
         </table>
       </div>
     </section>
+
+    <section class="card" id="charts-section">
+      <h2>Charts</h2>
+      <p class="empty" id="charts-fallback" hidden>Charts could not load (Chart.js CDN unreachable). Check your internet connection and reload.</p>
+      <div class="charts-grid" id="charts-grid">
+        <div>
+          <h3>Spending by category</h3>
+          <div class="chart-box">
+            <canvas id="donut-canvas" aria-label="Donut chart of spending by category" role="img"></canvas>
+            <p class="empty" id="donut-empty">Add expenses to see the breakdown.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Actual vs budget</h3>
+          <div class="chart-box">
+            <canvas id="bar-canvas" aria-label="Bar chart of actual spending versus budget" role="img"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

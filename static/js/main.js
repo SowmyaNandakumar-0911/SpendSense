@@ -1,5 +1,6 @@
 // Entry point: wires the modules together.
 import { filterByMonth } from "./calc.js";
+import { renderCharts } from "./charts.js";
 import { renderDashboard } from "./dashboard.js";
 import { initExpenses, renderExpenseList, syncMonth } from "./expenses.js";
 import { initSetup } from "./setup.js";
@@ -16,7 +17,8 @@ let monthPicker;
 function render() {
   const settings = getSettings();
   const monthExpenses = filterByMonth(getExpenses(), state.month);
-  renderDashboard({ monthExpenses, settings, month: state.month });
+  const summary = renderDashboard({ monthExpenses, settings, month: state.month });
+  renderCharts(summary, settings.currency);
   renderExpenseList();
 }
 
