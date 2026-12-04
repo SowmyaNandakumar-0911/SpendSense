@@ -31,6 +31,10 @@ export function renderCharts(summary, currency) {
   }
   setFallback(false);
 
+  // Match the app's typography and muted palette.
+  window.Chart.defaults.font.family = '"Inter", system-ui, sans-serif';
+  window.Chart.defaults.color = "#7a7891";
+
   const money = (n) => formatMoney(n, currency);
   const d = donutData(summary);
   const hasSpending = d.values.length > 0;
@@ -89,10 +93,10 @@ export function renderCharts(summary, currency) {
           {
             label: "Budget",
             data: budgets,
-            backgroundColor: "rgba(156, 163, 175, 0.35)",
-            borderColor: "#9ca3af",
+            backgroundColor: "rgba(139, 92, 246, 0.16)",
+            borderColor: "#a78bfa",
             borderWidth: 1,
-            borderRadius: 4,
+            borderRadius: 8,
           },
         ],
       },
@@ -113,8 +117,8 @@ export function renderCharts(summary, currency) {
 function legendLabels(chart) {
   return chart.data.datasets.map((ds, i) => ({
     text: ds.label === "Actual" ? `Actual (${SAVINGS_CATEGORY} = saved)` : ds.label,
-    fillStyle: i === 0 ? "#6366f1" : "rgba(156, 163, 175, 0.6)",
-    strokeStyle: i === 0 ? "#6366f1" : "#9ca3af",
+    fillStyle: i === 0 ? "#7c3aed" : "rgba(139, 92, 246, 0.25)",
+    strokeStyle: i === 0 ? "#7c3aed" : "#a78bfa",
     hidden: !chart.isDatasetVisible(i),
     datasetIndex: i,
   }));
