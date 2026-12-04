@@ -1,5 +1,9 @@
 // Entry point: wires the modules together.
+import { filterByMonth } from "./calc.js";
+import { renderDashboard } from "./dashboard.js";
+import { initExpenses, renderExpenseList, syncMonth } from "./expenses.js";
 import { initSetup } from "./setup.js";
+import { getExpenses, getSettings } from "./storage.js";
 
 function currentMonth() {
   const now = new Date();
@@ -7,20 +11,37 @@ function currentMonth() {
 }
 
 const state = { month: currentMonth() };
+let monthPicker;
 
 function render() {
-  // Later stages add dashboard / chart rendering here.
+  const settings = getSettings();
+  const monthExpenses = filterByMonth(getExpenses(), state.month);
+  renderDashboard({ monthExpenses, settings, month: state.month });
+  renderExpenseList();
+}
+
+/** Called after any data change. `month` optionally switches the viewed month. */
+function handleChange({ month } = {}) {
+  if (month && month !== state.month) {
+    state.month = month;
+    monthPicker.value = month;
+    syncMonth();
+  }
+  render();
 }
 
 function init() {
-  const monthPicker = document.getElementById("month-picker");
+  monthPicker = document.getElementById("month-picker");
   monthPicker.value = state.month;
   monthPicker.addEventListener("change", () => {
     state.month = monthPicker.value || currentMonth();
+    monthPicker.value = state.month;
+    syncMonth();
     render();
   });
 
-  initSetup({ onChange: render });
+  initSetup({ onChange: () => handleChange() });
+  initExpenses({ onChange: handleChange, getMonth: () => state.month });
   render();
 }
 
